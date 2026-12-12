@@ -8,7 +8,7 @@ Use these diagrams to show systems, the cloud services they use, and how the par
 
 Shows a system and the people and systems around it, using the C4 model.
 
-**Editing:** Code only. Write it in the Code tab (⌘2). Errors appear in the Problems panel (⇧⌘E).
+**Editing:** Interactive. The palette has people, systems, containers, components, databases, queues, boundaries and deployment nodes, each with an external form. Drop an element onto a boundary to put it inside. Connect two elements to add a relationship. Shapes flow in rows in the order of the code, as Mermaid does, so dragging a shape changes the order or the boundary it belongs to and never stores a position. In the Inspector you can edit the label, technology and description, and rename the alias (every relationship that uses it follows). Deleting an element deletes its relationships.
 
 ## Architecture (`architecture-beta`)
 

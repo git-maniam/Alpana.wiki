@@ -4,8 +4,7 @@
 
 Alpana supports **33 diagram types**. Every diagram is plain Mermaid text. Pick a type in the **New Diagram** gallery (⌘N), or start from one of its templates.
 
-- **Interactive** types have a palette, canvas editing and the Inspector.
-- **Code only** types open in the Code tab, with highlighting and the Problems panel. The canvas shows an empty placeholder with a kolam motif, and there is no palette.
+- Every type has a palette, canvas editing and the Inspector, and every type can also be edited as text in the Code tab.
 - **Beta** types use Mermaid syntax that is still in beta. Their gallery cards show a β badge.
 
 > **Tip:** Use the search box or the category filter in the gallery to find a type fast.
@@ -37,27 +36,27 @@ Alpana supports **33 diagram types**. Every diagram is plain Mermaid text. Pick 
 | Entity Relationship | `erDiagram` | Software Design | Interactive | No |
 | Requirement | `requirementDiagram` | Software Design | Interactive | No |
 | Use Case | `usecase-beta` | Software Design | Interactive | Yes |
-| C4 | C4Context and related | Architecture | Code only | No |
+| C4 | C4Context and related | Architecture | Interactive | No |
 | Architecture | `architecture-beta` | Architecture | Interactive | Yes |
 | Gantt | `gantt` | Planning | Interactive | No |
 | Timeline | `timeline` | Planning | Interactive | No |
 | Kanban | `kanban` | Planning | Interactive | No |
 | GitGraph | `gitGraph` | Planning | Interactive | No |
-| Pie | `pie` | Data & Charts | Code only | No |
-| XY Chart | `xychart-beta` | Data & Charts | Code only | No |
+| Pie | `pie` | Data & Charts | Interactive | No |
+| XY Chart | `xychart-beta` | Data & Charts | Interactive | No |
 | Quadrant Chart | `quadrantChart` | Data & Charts | Interactive | No |
-| Sankey | `sankey-beta` | Data & Charts | Code only | No |
-| Radar | `radar-beta` | Data & Charts | Code only | Yes |
-| Treemap | `treemap-beta` | Data & Charts | Code only | Yes |
-| Venn | `venn-beta` | Data & Charts | Code only | Yes |
+| Sankey | `sankey-beta` | Data & Charts | Interactive | No |
+| Radar | `radar-beta` | Data & Charts | Interactive | Yes |
+| Treemap | `treemap-beta` | Data & Charts | Interactive | Yes |
+| Venn | `venn-beta` | Data & Charts | Interactive | Yes |
 | Packet | `packet` | Data & Charts | Interactive | No |
-| Mindmap | `mindmap` | Thinking & Strategy | Code only | No |
-| Ishikawa | `ishikawa-beta` | Thinking & Strategy | Code only | Yes |
-| Wardley Map | `wardley-beta` | Thinking & Strategy | Code only | Yes |
-| Cynefin | `cynefin-beta` | Thinking & Strategy | Code only | Yes |
-| TreeView | `treeview-beta` | Thinking & Strategy | Code only | Yes |
+| Mindmap | `mindmap` | Thinking & Strategy | Interactive | No |
+| Ishikawa | `ishikawa-beta` | Thinking & Strategy | Interactive | Yes |
+| Wardley Map | `wardley-beta` | Thinking & Strategy | Interactive | Yes |
+| Cynefin | `cynefin-beta` | Thinking & Strategy | Interactive | Yes |
+| TreeView | `treeview-beta` | Thinking & Strategy | Interactive | Yes |
 
-There are 21 interactive types and 12 code-only types. The Beta column follows the β badge in the gallery; Agentflow and XY Chart use a `-beta` keyword but carry no badge.
+All 33 types are interactive. The Beta column follows the β badge in the gallery; Agentflow and XY Chart use a `-beta` keyword but carry no badge.
 
 ## Change a diagram to another type
 

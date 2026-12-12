@@ -14,7 +14,7 @@ Some drops are refused. Alpana shows a message that explains why. For example, a
 
 ### Why does my diagram type have no palette?
 
-It is a code-only type. You write it in the Code tab. The canvas shows an empty placeholder with a kolam motif. See [[Diagram Types|Diagram-Types]].
+Every one of the 33 types has a palette and canvas editing. If the palette is empty, the Mermaid in the Code tab probably has an error, which leaves the canvas read-only. Open the Problems panel (⇧⌘E) and fix the first error. See [[Diagram Types|Diagram-Types]].
 
 ### Why can't I make the window smaller?
 
