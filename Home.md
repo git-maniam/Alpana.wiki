@@ -4,7 +4,7 @@ Welcome to the Alpana help wiki.
 
 Alpana is a native macOS app for drawing diagrams. You draw on an infinite canvas, and every diagram is stored as Mermaid text (or a mixed `.alpdiag` Free Hand canvas). Edit on the canvas, in the Inspector, or in the Code tab — they stay in sync. Alpana works offline and sends no telemetry.
 
-Alpana supports **33 Mermaid diagram types**, a **Free Hand Canvas** (`.alpdiag`) that combines Mermaid blocks with free shapes and cloud icons, **Python (Graphviz / Diagrams)** generation & import, and **OpenTofu v1.13** code generation & import for AWS, Azure, and Google Cloud diagrams.
+Alpana supports **33 Mermaid diagram types**, a **Free Hand Canvas** (`.alpdiag`) that combines Mermaid blocks with free shapes and cloud icons, **Python (Graphviz / Diagrams)** generation & import, and a supported subset of **OpenTofu v1.13** generation & import for AWS, Azure, and Google Cloud diagrams. Unsupported OpenTofu declarations can be preserved in source without being drawn. Check [[OpenTofu-Infrastructure]] for current limits and workflow details.
 
 ## Help tree
 

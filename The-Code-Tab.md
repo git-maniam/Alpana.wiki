@@ -1,33 +1,25 @@
-[[Home]] › [[Working-on-the-Canvas]] › The Inspector
+[[Home]] › The Code Tab
 
-# The Inspector
+# The Code Tab
 
-The Inspector sits on the right side of the window. It updates dynamically for the selected element (`Element`) or the document (`Diagram`).
+The Code tab keeps source editing beside the canvas. Choose **Mermaid**, **Python**, or **OpenTofu** from the language selector. The preview pane shows the applied diagram; it can be opened or closed from the pane controls.
 
-## Two tabs
+## Mermaid
 
-- **Element:** Appears when one or more shapes, groups or connectors are selected.
-- **Diagram:** Active when nothing is selected, or when switching manually to edit diagram-wide settings and provider configuration.
+Edit Mermaid source and use **Redraw** to review and apply changes to the canvas. Invalid Mermaid is reported in Problems and does not replace the current diagram. Mermaid is the portable source format for supported Mermaid diagrams.
 
-Show or hide the Inspector from the top bar toggle button.
+## Python
 
-## The Element tab
+View or edit the generated Python source. **Render preview** displays the generated program's preview; it does not execute arbitrary text pasted into the editor. Pasting Python and choosing **Redraw** uses Alpana's safe parser and review dialog.
 
-Common fields depend on diagram type:
+## OpenTofu
 
-- **Node / Shape:** **Id**, **Label**, **Markdown label**, **Shape**, **Icon / Image**, **Classes**, and **Fill colour** presets (`Neutral`, `Indigo`, `Teal`, `Amber`, `Rose`, `Lavender`, or custom colour picker).
-- **Connector / Edge:** **Label**, **From/To ports** (`Architecture`), **Line style** (`Solid`, `Dashed`, `Dotted`, **Path** `Orthogonal`/`Straight`/`Curved`, **Width**, **Colour**), **Start/End arrowheads**, and **Length** (`Flowchart`).
-- **OpenTofu (AWS / Azure / GCP):** Appears under **Element → OpenTofu** when an infrastructure icon is selected. Edit required/recommended provider arguments, pick an explicit type when an icon matches multiple resources, attach extra subnets, switch plain-text secrets to `ephemeral`/`sensitive` variables, or add typed HCL arguments via **Add properties as JSON** (`{"monitoring":true,"tags":{"Env":"dev"}}`).
+The OpenTofu view has five separately editable files: `versions.tofu`, `providers.tofu`, `variables.tofu`, `main.tofu`, and `outputs.tofu`. All edits belong to one shared draft. Switch files freely, then choose **Apply changes** to validate and review the combined draft. **Discard draft** rolls back edits to all five files.
 
-## The Diagram tab
+In the review dialog, choose **Redraw** to apply supported HCL to the canvas, **Keep editing** to return to the draft, or **Roll back** to discard the draft. Paste uses the same bounded parser and review. HCL is never executed by the parser. Unsupported declarations may be retained as code without being represented on the canvas; see [[OpenTofu-Infrastructure]] for limitations and export steps.
 
-- **General:** **Title** (separate from filename) and **Store layout in file** switch.
-- **Appearance:** Theme (`Default`, `Dark`, `Forest`, `Neutral`, `Redux`, `Alpana Rice on Earth`, `Alpana Festival`), Look (`Classic`, `Neo`, `Hand Drawn`), Hand Draw Seed, Font Family, and Layout (`Dagre`, `ELK`, etc.).
-- **OpenTofu (AWS / Azure / GCP):** Toggle **Strictly align with OpenTofu**, edit active cloud provider arguments (`region`, `project`, `subscription_id`), or add safe provider arguments via **Add properties as JSON**.
-- **Type settings:** Type-specific diagram settings (such as **Direction**).
-- **Mermaid Settings** *(collapsed by default)*: Settings that affect Mermaid's own renderer (`layout`, `elk`, `grid`, `htmlLabels`, `maxTextSize`, `maxEdges`, `themeCSS`, etc.) without changing Alpana's canvas layout. Disabled automatically when foreign shapes are present.
-- **Accessibility** *(collapsed by default)*: `accTitle` and `accDescr`.
+## Problems and keyboard use
 
-Next: [[The-Code-Tab]]
+The Problems panel lists parse errors, warnings, and available quick fixes. Use the panel and editor controls as labeled; full keyboard-order and VoiceOver coverage is still being verified.
 
-[[Home]]
+Next: [[Problems-and-Quick-Fixes]]

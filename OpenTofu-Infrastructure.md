@@ -2,7 +2,7 @@
 
 # OpenTofu Infrastructure (AWS, Azure & GCP)
 
-Alpana generates and reads **OpenTofu v1.13** HCL code directly from the **Amazon Web Services**, **Microsoft Azure**, and **Google Cloud** vendor presets (`architecture-beta`). Drawing on the canvas, setting Inspector fields, and connecting services emits valid HCL — and editing or pasting `.tofu` / `.tf` code redraws the canvas cleanly.
+Alpana generates and reads a supported subset of **OpenTofu v1.13** HCL for the **Amazon Web Services**, **Microsoft Azure**, and **Google Cloud** vendor presets (`architecture-beta`). Supported resources and typed relationships appear on the canvas; unsupported or unmodelled declarations are retained in the code and reported where possible. A successful parse does not mean every cloud resource or relationship can be drawn. See the [current coverage and open items](https://github.com/git-maniam/Alpana/blob/main/docs/OPENTOFU.md#17-provider-evidence-and-open-items).
 
 ## Start a cloud infrastructure diagram
 
@@ -22,7 +22,7 @@ Set a connector's **Relation** in the Inspector (or draw directly from **Infrast
 
 - **Network:** Generates AWS Security Groups + ingress/egress rules or GCP tagged `compute_firewall` rules.
 - **IAM:** Generates IAM roles/policies/instance profiles (AWS), `azurerm_role_assignment` (Azure), or service accounts + IAM members (GCP).
-- **Load-balancer target**, **Event trigger** (e.g. S3 → Lambda aggregated notification), **Encryption key** (AWS KMS), **Dependency** (`depends_on`), **Data flow** (diagram-only), and **Containment** (parent group references).
+- **Load-balancer target**, **Event trigger** (e.g. S3 → Lambda aggregated notification), **Encryption key** (supported targets only), **Dependency** (`depends_on`), **Data flow** (diagram-only), and **Containment** (parent group references). Provider support varies by target and is listed in the engineering spec.
 - **Strictly align with OpenTofu:** Turns on immediately, hiding unmappable icons in the palette, flagging non-mappable elements/untyped edges on canvas & in Problems (`N items not in OpenTofu`), and omitting them from generated HCL without deleting anything from your canvas.
 
 ## Secret protection (D10)
@@ -30,11 +30,19 @@ Set a connector's **Relation** in the Inspector (or draw directly from **Infrast
 - Plain-text secret literals trigger a `tofu.secret_literal` warning in Problems (values are never echoed in logs or diagnostics).
 - Click **"Use a secret variable"** to remove the literal, create an `ephemeral` + `sensitive` variable in `variables.tofu` without a default, and bind write-only fields (`password_wo`, `root_password_wo`, `secret_data_wo`) with explicit `_wo_version` rotation tracking (or a `sensitive` variable with state warning where write-only is unavailable).
 
-## View, edit, paste & export OpenTofu (`⌘2`)
+## View and edit OpenTofu (`⌘2`)
 
-- **Five-section Code view:** Switch the Code tab toggle to **OpenTofu** to inspect or edit `versions.tofu`, `providers.tofu`, `variables.tofu`, `main.tofu`, and `outputs.tofu` alongside a **Resource Summary** pane.
-- **Safe Paste & Redraw:** Pasting `.tofu` or `.tf` HCL runs Alpana's bounded safe-subset HCL parser (never executed), converts mappable resources to nodes/groups, displays `module` calls as groups, keeps unsupported/custom blocks (`locals`, `data`, `for_each`, comments) byte-exact as `"kept, not drawn"`, and confirms via the **Redraw** review dialog.
-- **Folder Export & `tofu fmt`:** Choose **Export… → OpenTofu files (folder)** to write all five `.tofu` files with atomic staging, backup rollback, symlink refusal, `.tf` shadowing warnings, and optional formatting via `tofu fmt` if `tofu` is installed locally.
+- **Five-file editor:** Switch the Code tab to **OpenTofu**. The files `versions.tofu`, `providers.tofu`, `variables.tofu`, `main.tofu`, and `outputs.tofu` have separate editable sections and share one draft. Edits remain unsaved until **Apply changes**. **Discard draft** restores all five applied files.
+- **Apply and redraw:** Apply validates the combined draft. In the review dialog, choose **Redraw** to update the canvas from supported HCL, **Keep editing** to return to the draft, or **Roll back** to discard the draft. Invalid or unsupported HCL can prevent a redraw; retained declarations are not necessarily represented by canvas shapes. The parser does not execute HCL.
+- **Paste:** Pasting `.tofu` or `.tf` uses the same bounded parser and review path. Unsupported/custom blocks can be retained as code without being drawn. Check review diagnostics and the current coverage list before relying on the resulting topology.
+- **Folder export:** Choose **Export… → OpenTofu files (folder)** to export all five `.tofu` files. Export uses staging and rollback, refuses symlink targets, warns about `.tf` shadowing/overrides, and can optionally run `tofu fmt` when installed.
+
+## Known coverage limits
+
+- Some resources are kept in the source without a corresponding canvas shape, and some inferred cloud relationships remain incomplete. In particular, the Azure school-portal example still needs an end-to-end check against its expected topology.
+- Google service-agent key grants are not generated. Encryption support is limited to the documented resource targets; nested-block encryption and several Azure targets are still open.
+- AWS load-balancer fields are evolving: IP target availability zones and multiple listeners for IP targets are not fully represented. Verify the current limits in the [OpenTofu spec](https://github.com/git-maniam/Alpana/blob/main/docs/OPENTOFU.md).
+- Keyboard navigation, VoiceOver, Apply/Discard/Paste dialogs, folder export, and some new load-balancer fields still need manual verification.
 
 Next: [[Planning-Diagrams]]
 
