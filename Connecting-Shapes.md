@@ -2,45 +2,43 @@
 
 # Connecting Shapes
 
-A connection is an arrow or line between two shapes. You draw connections by dragging from a handle.
+Connectors join shapes with arrows, lines, branches or typed infrastructure links.
 
-## Draw a connection
+## 1. Connect directly from a shape handle
 
-1. Select a shape, or hover over it. Four round handles appear around it.
-2. Drag one of the round handles.
-3. Drop it onto another shape.
+1. Select a shape or hover near it so its round connection handles appear.
+2. Drag a handle onto another shape to connect them.
+3. Or release on blank space to open **Quick-add** and create a connected new shape at the drop point.
 
-The two shapes are now connected.
+## 2. Draw connectors freely with Edge Drawing mode
 
-## Create a new shape while connecting
+1. Click any connector item in the palette (**Edges**, **Infrastructure Connectors**, or pinned **Connectors** in Free Hand Canvas).
+2. The cursor becomes a crosshair and a top banner reminds you that Edge Drawing mode is active (`Esc` cancels).
+3. Drag anywhere on the canvas — between shapes, from a shape to blank space, or completely freehand on empty canvas.
+4. Drag either end of an unattached connector onto a shape to snap-connect it.
 
-You can make a new shape at the same time.
+> **Tip:** While an unattached connector remains on a Mermaid canvas, the status bar marks the diagram invalid (`Code` / `Problems` show the violation). As soon as both ends snap onto shapes (or you delete the unattached connector), `Valid Mermaid` returns automatically.
 
-1. Drag from a round handle.
-2. Release the mouse on empty space.
-3. The quick-add menu opens. Pick one of the six basic shapes, or search for a shape.
+## 3. Bend, reshape and straighten arrows
 
-Alpana creates the new shape and connects it for you.
+- **Activate bend handles:** **Double-click** a connector on the canvas to show its bend handles (single-clicking selects it cleanly without accidental bends).
+- **Reshape:** Drag segment midpoints or bend handles to route edges around shapes. Bent waypoints move with endpoints and save in the `%% @alpana` layout block.
+- **Straighten / Reset:** Select the bent connector and click **Auto-Adjust** (or use **Reset Edge Route** in the menu/Inspector) to straighten only that edge without disturbing the rest of the diagram.
 
-> **Tip:** Quick-add creates the new shape already connected, so you do not need a second drag.
+## 4. Hierarchy `Branch` connector (Mindmap, TreeView, Treemap, Ishikawa)
 
-## Insert a shape into an existing arrow
+On Hierarchy diagrams, clicking **Branch** arms a tree-parenting connector:
 
-You can also drop a shape onto an arrow. Alpana places the shape in the middle. See [[Shapes-and-the-Palette]].
+- Drag from a parent node to another node to re-parent it (indentation updates automatically; cycles and invalid targets are refused cleanly).
+- Drag from a parent node to blank canvas to quick-add a child node directly under it.
+
+## 5. Typed infrastructure connectors (AWS / Azure / GCP OpenTofu)
+
+When working on an AWS, Azure, or Google Cloud Architecture diagram, connectors carry an optional OpenTofu **Relation** in the Inspector (`Network`, `IAM`, `Load-balancer target`, `Event trigger`, `Encryption key`, `Dependency`, or `Data flow`). See [[OpenTofu-Infrastructure]].
 
 ## Change how an arrow looks
 
-1. Select the arrow.
-2. Open the **Element** tab in the Inspector.
-3. Use the **Edge** section. It has these settings: **Line**, **Start marker**, **End marker** and **Length**.
-
-See [[The-Inspector]] for more about the Inspector.
-
-> **Tip:** In Agentflow diagrams, arrows have three styles only: a solid arrow, a dotted line, and a cross. These are the styles Mermaid supports.
-
-## Good to know
-
-- Connections are written into the Mermaid text. You can read them in the Code tab.
+Select the edge and open **Element** in [[The-Inspector]] to edit its **Label**, **Line** (`solid`, `dashed`, `dotted`), **Path** (`orthogonal`, `straight`, `curved`), arrowheads, width, and colour.
 
 Next: [[Moving-Resizing-and-Snapping]]
 

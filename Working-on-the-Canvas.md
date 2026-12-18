@@ -2,37 +2,36 @@
 
 # Working on the Canvas
 
-The canvas is where you build a diagram. It is large and it does not end. You can add shapes, connect them, move them, and zoom in or out.
-
-Most of the work happens here. Use this section to learn each task.
+The canvas is an infinite surface for drawing diagrams. You can place shapes, edit labels, draw and bend arrows, group containers, and zoom or pan anywhere.
 
 ## The tools
 
-Alpana has three tools. Switch between them with the keys below, or with the tool buttons in the top bar.
+Switch tools with the keys below or the tool buttons in the top bar:
 
-| Key | Tool |
-| --- | --- |
-| V | Select tool |
-| H | Hand tool (move the view) |
-| S | Shape tool |
+| Key | Tool | What dragging does |
+| --- | --- | --- |
+| `V` | **Select** | Click/marquee-select shapes, drag handles to connect, or move selections |
+| `H` | **Hand** | Pressing on a shape selects and moves it; dragging blank canvas pans the view |
+| `S` | **Shape** | Quick shape placement shortcut |
 
-## Common tasks
+> **Tip:** Pressing a shape with the **Hand** tool moves that shape even while a connector style is armed. Press `Esc` to cancel an armed shape or connector and return to Select.
 
-- [[Shapes-and-the-Palette]]: add a shape from the palette.
-- [[Editing-Labels]]: change the text on a shape or arrow.
-- [[Connecting-Shapes]]: draw an arrow from one shape to another.
-- [[Moving-Resizing-and-Snapping]]: move and resize shapes, and line them up.
-- [[Selecting-Duplicating-and-Deleting]]: pick several shapes, duplicate them or remove them.
-- [[Undo-and-Redo]]: take back a change, or put it back.
-- [[Zoom-and-Navigation]]: zoom in, zoom out and move around.
-- [[The-Inspector]]: change the exact details of a shape.
+## Key canvas workflows
 
-## Good to know
+- [[Shapes-and-the-Palette]]: add shapes, search **Layers**, mix foreign shapes, or arm connectors.
+- [[Editing-Labels]]: change text inline (`Enter`, double-click, or start typing).
+- [[Connecting-Shapes]]: arm edge drawing, snap freehand connectors, bend routes by double-clicking, or use Hierarchy `Branch` / OpenTofu relations.
+- [[Moving-Resizing-and-Snapping]]: drag, snap to grid, use **Auto-Adjust** on selection or whole diagram, or **Redraw Canvas** from code.
+- [[Selecting-Duplicating-and-Deleting]]: multi-select, duplicate, delete.
+- [[Undo-and-Redo]]: unified canvas + code history.
+- [[Zoom-and-Navigation]]: zoom, trackpad smart zoom, minimap.
+- [[The-Inspector]]: style fills, edge routes, Mermaid Settings and OpenTofu properties.
 
-- Changes on the canvas are written into the Mermaid text. You can see them in the Code tab.
-- Some diagram types, such as Sequence and Gantt, place shapes in fixed slots. You cannot drop a shape anywhere you like on those.
+## FreeGraph vs Structured vs Hierarchy canvases
 
-> **Tip:** Press Esc to cancel a drag or an armed shape and return to the Select tool.
+- **FreeGraph** (Flowchart, Architecture, Class, State, ER, etc.): drag freely anywhere and bend edges with waypoints.
+- **Structured** (Sequence, ZenUML, GitGraph, Gantt, Timeline, Kanban, Event Modeling, Packet, Journey): elements snap to derived rows, columns, lanes or timelines.
+- **Free Hand Canvas** (`.alpdiag`): mix live Mermaid blocks of any kind with free shapes, groups, cloud icons and curved/styled links on one canvas. See [[Free-Hand-Canvas]].
 
 Next: [[Shapes-and-the-Palette]]
 

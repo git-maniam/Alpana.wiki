@@ -2,42 +2,40 @@
 
 # Diagram Types
 
-Alpana supports **33 diagram types**. Every diagram is plain Mermaid text. Pick a type in the **New Diagram** gallery (⌘N), or start from one of its templates.
+Alpana supports **all 33 Mermaid diagram types** with interactive canvas editing, **Free Hand Canvas** (`.alpdiag`) for mixed multi-diagram canvases, **Python** generation/import across **22** node-and-edge types, and **OpenTofu v1.13** code generation/import for AWS, Azure, and Google Cloud Architecture presets.
 
-- Every type has a palette, canvas editing and the Inspector, and every type can also be edited as text in the Code tab.
-- **Beta** types use Mermaid syntax that is still in beta. Their gallery cards show a β badge.
-
-> **Tip:** Use the search box or the category filter in the gallery to find a type fast.
+Pick a type or template in the **New Diagram** gallery (`⌘N`). Format badges on each card show **Mermaid** and **Python** availability.
 
 ## Categories
 
+- [[Free-Hand-Canvas]]: mix live Mermaid blocks, free shapes, cloud icons and curved links on one canvas (`.alpdiag`)
 - [[Flow and Process Diagrams|Flow-and-Process-Diagrams]]
 - [[Software Design Diagrams|Software-Design-Diagrams]]
-- [[Architecture Diagrams|Architecture-Diagrams]]
+- [[Architecture Diagrams|Architecture-Diagrams]] & [[OpenTofu-Infrastructure]]
 - [[Planning Diagrams|Planning-Diagrams]]
 - [[Data and Chart Diagrams|Data-and-Chart-Diagrams]]
 - [[Thinking and Strategy Diagrams|Thinking-and-Strategy-Diagrams]]
 
-## All 33 types
+## All 33 Mermaid types
 
-| Name | Mermaid keyword | Category | Editing | Beta |
+| Name | Mermaid keyword | Category | Canvas Editing | Beta |
 |---|---|---|---|---|
-| Flowchart | `flowchart` | Flow & Process | Interactive | No |
-| Grid Layout | flowchart (with grid cells) | Flow & Process | Interactive | No |
-| Swimlanes | `swimlane-beta` | Flow & Process | Interactive | Yes |
+| Flowchart | `flowchart` | Flow & Process | Interactive (Mermaid + Python) | No |
+| Grid Layout | `flowchart` (`grid` cells) | Flow & Process | Interactive (Mermaid + Python) | No |
+| Swimlanes | `swimlane-beta` | Flow & Process | Interactive (Mermaid + Python) | Yes |
 | User Journey | `journey` | Flow & Process | Interactive | No |
-| Block | `block` | Flow & Process | Interactive | No |
+| Block | `block` | Flow & Process | Interactive (Mermaid + Python) | No |
 | Event Modeling | `eventmodeling` | Flow & Process | Interactive | No |
-| Agentflow | `agentflow-beta` | Flow & Process | Interactive | No |
+| Agentflow | `agentflow-beta` | Flow & Process | Interactive (Mermaid + Python) | No |
 | Sequence | `sequenceDiagram` | Software Design | Interactive | No |
 | ZenUML | `zenuml` | Software Design | Interactive | No |
-| Class | `classDiagram` | Software Design | Interactive | No |
-| State | `stateDiagram-v2` | Software Design | Interactive | No |
-| Entity Relationship | `erDiagram` | Software Design | Interactive | No |
-| Requirement | `requirementDiagram` | Software Design | Interactive | No |
-| Use Case | `usecase-beta` | Software Design | Interactive | Yes |
-| C4 | C4Context and related | Architecture | Interactive | No |
-| Architecture | `architecture-beta` | Architecture | Interactive | Yes |
+| Class | `classDiagram` | Software Design | Interactive (Mermaid + Python) | No |
+| State | `stateDiagram-v2` | Software Design | Interactive (Mermaid + Python) | No |
+| Entity Relationship | `erDiagram` | Software Design | Interactive (Mermaid + Python) | No |
+| Requirement | `requirementDiagram` | Software Design | Interactive (Mermaid + Python) | No |
+| Use Case | `usecase-beta` | Software Design | Interactive (Mermaid + Python) | Yes |
+| C4 | `C4Context` and related | Architecture | Interactive (Mermaid + Python) | No |
+| Architecture | `architecture-beta` | Architecture | Interactive (Mermaid + Python + OpenTofu on AWS/Azure/GCP) | Yes |
 | Gantt | `gantt` | Planning | Interactive | No |
 | Timeline | `timeline` | Planning | Interactive | No |
 | Kanban | `kanban` | Planning | Interactive | No |
@@ -50,18 +48,16 @@ Alpana supports **33 diagram types**. Every diagram is plain Mermaid text. Pick 
 | Treemap | `treemap-beta` | Data & Charts | Interactive | Yes |
 | Venn | `venn-beta` | Data & Charts | Interactive | Yes |
 | Packet | `packet` | Data & Charts | Interactive | No |
-| Mindmap | `mindmap` | Thinking & Strategy | Interactive | No |
+| Mindmap | `mindmap` | Thinking & Strategy | Interactive (Mermaid + Python) | No |
 | Ishikawa | `ishikawa-beta` | Thinking & Strategy | Interactive | Yes |
 | Wardley Map | `wardley-beta` | Thinking & Strategy | Interactive | Yes |
 | Cynefin | `cynefin-beta` | Thinking & Strategy | Interactive | Yes |
-| TreeView | `treeview-beta` | Thinking & Strategy | Interactive | Yes |
+| TreeView | `treeview-beta` | Thinking & Strategy | Interactive (Mermaid + Python) | Yes |
 
-All 33 types are interactive. The Beta column follows the β badge in the gallery; Agentflow and XY Chart use a `-beta` keyword but carry no badge.
+## Switching diagram type or mixing shapes
 
-## Change a diagram to another type
+You can switch a diagram's type — or drop non-Mermaid shapes on supported diagrams in Python-only fallback mode — using **Other Shapes** in the palette. See [[Switching-Diagram-Type]] and [[Shapes-and-the-Palette]].
 
-You can switch the type of an open diagram from the palette. See [[Switching a Diagram's Type|Switching-Diagram-Type]].
-
-**Next:** [[Flow and Process Diagrams|Flow-and-Process-Diagrams]]
+Next: [[Free-Hand-Canvas]]
 
 [[Home]]

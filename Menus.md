@@ -2,56 +2,56 @@
 
 # Menus
 
-Alpana uses the standard macOS menu bar. This page lists each menu, its items and its shortcuts. A dash means the item has no shortcut.
+Alpana uses the native macOS menu bar. A dash (`—`) means no keyboard shortcut is bound.
 
 ## Alpana
 
 | Item | Shortcut |
 |---|---|
 | About Alpana | — |
-| Services | — |
-| Hide | — |
-| Hide Others | — |
-| Show All | — |
-| Quit | ⌘Q |
+| Services / Hide / Hide Others / Show All | Standard macOS items |
+| Quit Alpana | `⌘Q` |
 
 ## File
 
 | Item | Shortcut |
 |---|---|
-| New Diagram… | ⌘N |
-| Open… | ⌘O |
+| New Diagram… | `⌘N` |
+| Open… | `⌘O` |
 | Open Recent | — (lists up to 10 files) |
-| Save | ⌘S |
-| Save As… | ⇧⌘S |
+| Save | `⌘S` |
+| Save As… | `⇧⌘S` |
 | Export… | — |
-| Close Tab | ⌘W |
+| Copy as Markdown | — |
+| Close Tab | `⌘W` |
 
 ## View
 
 | Item | Shortcut |
 |---|---|
-| Canvas | ⌘1 |
-| Code | ⌘2 |
-| Zoom In | ⌘= |
-| Zoom Out | ⌘- |
-| Actual Size | ⌘0 |
-| Zoom to Fit | ⇧⌘1 |
-| Auto-arrange Diagram | ⇧⌘L |
-| Show Problems | ⇧⌘E |
+| Canvas | `⌘1` |
+| Code | `⌘2` |
+| Zoom In | `⌘=` |
+| Zoom Out | `⌘-` |
+| Actual Size | `⌘0` |
+| Zoom to Fit | `⇧⌘1` |
+| Auto-Adjust Diagram | `⇧⌘L` |
+| Show Problems | `⇧⌘E` |
 | Enter Full Screen | — |
 
-## Window
+## Code
 
 | Item | Shortcut |
 |---|---|
-| Minimize | — |
-| Zoom | — |
+| Format Document | `⇧⌥F` |
 
-> **Note:** There is no **Edit** menu, on purpose. Undo (⌘Z), Redo (⇧⌘Z) and Duplicate (⌘D) work from the keyboard. See [[Keyboard-Shortcuts]].
+## Window & Help
 
-For a complete list of keys, read [[Keyboard Shortcuts|Keyboard-Shortcuts]].
+- **Window:** `Minimize`, `Zoom`
+- **Help:** `Welcome to Alpana` (replays the welcome introduction)
 
-**Next:** [[Appearance: Light and Dark|Appearance-Light-and-Dark]]
+> **Note:** There is no **Edit** menu by design so `⌘C`, `⌘V`, `⌘Z`, `⇧⌘Z`, and `⌘D` route cleanly directly to canvas and code editors.
+
+Next: [[Appearance-Light-and-Dark]]
 
 [[Home]]

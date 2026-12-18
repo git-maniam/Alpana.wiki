@@ -2,47 +2,38 @@
 
 # Shapes and the Palette
 
-The palette is the panel on the left. It holds every shape you can add to your diagram.
+The left dock contains the **Shape Library** (Shapes & Layers), giving you access to every shape, icon, connector, and element in your diagram.
 
 ## What is in the palette
 
-- A **Search shapes** field at the top. Type a name to find a shape fast.
-- A **Recent** section with shapes you have used.
-- Sections for the current diagram type, such as **Basic**.
-- A collapsed **Other Shapes** section.
+- **Search shapes:** Filter items by name, syntax keyword, or cloud service code (`ec2`, `lambda`, `sql`, etc.).
+- **Recent:** Quick access to shapes you placed recently.
+- **Diagram sections & Connectors:** Shapes for the active diagram type, **Edges** (such as Arrow, Dotted, Thick, or **Branch** on Hierarchy diagrams), and **Infrastructure Connectors** when **Strictly align with OpenTofu** is enabled.
+- **Pinned Connectors (Free Hand Canvas):** Always visible at the top of the `.alpdiag` palette (`Line`, `Arrow`, `Double arrow`, `Dotted`, `Thick`, `Curved`).
+- **Other Shapes:** Shapes from other Mermaid diagram types.
+- **Layers:** Lists elements in the diagram; clicking an item selects and centres it on the canvas without changing zoom or document order.
 
 ## Add a shape
 
-You can add a shape in three ways.
+1. **Click and click:** Click a tile in the palette, then click on the canvas (or inside a group/subgraph container).
+2. **Double-click:** Double-click a tile to place it cleanly on the canvas.
+3. **Drag:** Drag a tile onto the canvas or directly onto an existing arrow to insert it in the middle.
 
-1. **Click and click.** Click a shape in the palette. Then click the canvas where you want it.
-2. **Double-click.** Double-click a shape in the palette to place it.
-3. **Drag.** Drag a shape from the palette onto the canvas.
+Press `Esc` to disarm a selected palette tile.
 
-Press Esc to cancel a shape you have armed but not placed.
+## Using Other Shapes (Foreign Shapes vs Type Switching)
 
-> **Tip:** Use the search field when your diagram has many shapes. It is faster than scrolling.
+When you pick a shape from **Other Shapes** that does not belong to the active diagram type:
 
-## Add a shape to an arrow
+- **On a diagram type with Python output (e.g. Flowchart):** Alpana asks `"Add a shape that is not Mermaid?"`
+  - **Yes:** The shape is added alongside your existing diagram in **Python-only mode** (`Not Mermaid: Python only`). All shapes stay visible; Mermaid Code editing and Mermaid Settings are paused until the foreign shape is deleted.
+  - **No:** Nothing is added.
+- **When dropping into an empty/header-only diagram or triggering a type switch:** Alpana switches the diagram type and preserves the previous body as Mermaid comments (one undo step). See [[Switching-Diagram-Type]].
+- **On a diagram type without Python output:** Foreign drops that cannot be represented are refused cleanly.
 
-Drop a shape onto an existing arrow. Alpana puts the shape in the middle of it. An arrow from A to B becomes A to the new shape to B.
+## Cloud icons in Flowcharts and Architecture
 
-Some drops are refused. Alpana then shows a short message that says why. For example, a diagram can have only one start state.
-
-## Other diagram types from the palette
-
-The **Other Shapes** section holds shapes from other diagram types. If you use one, Alpana switches the diagram to that type.
-
-- The old header is replaced with the new one.
-- The old diagram body is kept as comments in the code.
-- The change is one undo step. See [[Undo-and-Redo]].
-- A blank or header-only document switches without asking.
-
-To learn more about types, see [[Switching-Diagram-Type]].
-
-## Hide or show the palette
-
-Use the palette button in the top bar to hide the palette. Press it again to show it again.
+AWS, Azure, Google Cloud, and `shape:` icons render directly on Flowchart nodes as well as Architecture diagrams (`architecture-beta` and Free Hand Canvas).
 
 Next: [[Editing-Labels]]
 

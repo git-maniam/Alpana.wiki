@@ -1,44 +1,33 @@
-[[Home]] › The Code Tab
+[[Home]] › [[Working-on-the-Canvas]] › The Inspector
 
-# The Code Tab
+# The Inspector
 
-The Code tab shows your diagram as Mermaid text. You can type or paste Mermaid here, and the canvas updates to match.
+The Inspector sits on the right side of the window. It updates dynamically for the selected element (`Element`) or the document (`Diagram`).
 
-To open it, click **Code** in the top bar, or press **⌘2** (View > Code).
+## Two tabs
 
-## What you will see
+- **Element:** Appears when one or more shapes, groups or connectors are selected.
+- **Diagram:** Active when nothing is selected, or when switching manually to edit diagram-wide settings and provider configuration.
 
-| Part | What it does |
-|---|---|
-| Editor | Shows the Mermaid text with colours and line numbers |
-| Red squiggle and gutter icon | Mark a line that has an error |
-| Status bar | Shows **N errors** when something is wrong, or **Valid Mermaid** when it is fine |
-| Problems panel | Lists every error with its line, column and message (⇧⌘E) |
-| Completion popup | Suggests words while you type |
+Show or hide the Inspector from the top bar toggle button.
 
-## How the code and canvas stay in sync
+## The Element tab
 
-1. Type or paste Mermaid in the editor.
-2. Alpana waits about 150 ms after your last key press.
-3. It reads the code again and updates the canvas.
+Common fields depend on diagram type:
 
-If the code has an error, the canvas keeps showing the last valid diagram. The canvas is read-only until the code is valid again.
+- **Node / Shape:** **Id**, **Label**, **Markdown label**, **Shape**, **Icon / Image**, **Classes**, and **Fill colour** presets (`Neutral`, `Indigo`, `Teal`, `Amber`, `Rose`, `Lavender`, or custom colour picker).
+- **Connector / Edge:** **Label**, **From/To ports** (`Architecture`), **Line style** (`Solid`, `Dashed`, `Dotted`, **Path** `Orthogonal`/`Straight`/`Curved`, **Width**, **Colour**), **Start/End arrowheads**, and **Length** (`Flowchart`).
+- **OpenTofu (AWS / Azure / GCP):** Appears under **Element → OpenTofu** when an infrastructure icon is selected. Edit required/recommended provider arguments, pick an explicit type when an icon matches multiple resources, attach extra subnets, switch plain-text secrets to `ephemeral`/`sensitive` variables, or add typed HCL arguments via **Add properties as JSON** (`{"monitoring":true,"tags":{"Env":"dev"}}`).
 
-## Editing keys
+## The Diagram tab
 
-| Key | Action |
-|---|---|
-| Tab | Indent |
-| Shift+Tab | Outdent |
-| Enter | Start a new line at the same indent |
-| ⌘= / ⌘- | Make the code font bigger or smaller (6 to 48 pt) |
+- **General:** **Title** (separate from filename) and **Store layout in file** switch.
+- **Appearance:** Theme (`Default`, `Dark`, `Forest`, `Neutral`, `Redux`, `Alpana Rice on Earth`, `Alpana Festival`), Look (`Classic`, `Neo`, `Hand Drawn`), Hand Draw Seed, Font Family, and Layout (`Dagre`, `ELK`, etc.).
+- **OpenTofu (AWS / Azure / GCP):** Toggle **Strictly align with OpenTofu**, edit active cloud provider arguments (`region`, `project`, `subscription_id`), or add safe provider arguments via **Add properties as JSON**.
+- **Type settings:** Type-specific diagram settings (such as **Direction**).
+- **Mermaid Settings** *(collapsed by default)*: Settings that affect Mermaid's own renderer (`layout`, `elk`, `grid`, `htmlLabels`, `maxTextSize`, `maxEdges`, `themeCSS`, etc.) without changing Alpana's canvas layout. Disabled automatically when foreign shapes are present.
+- **Accessibility** *(collapsed by default)*: `accTitle` and `accDescr`.
 
-> **Tip:** In the Code tab, ⌘= and ⌘- change the code font size. On the canvas, the same keys zoom.
-
-The layout block at the end of the file is folded, so you do not see it here. Read [[Saving and Opening|Saving-and-Opening]] to learn what it does.
-
-To learn the canvas, read [[Working on the Canvas|Working-on-the-Canvas]].
-
-**Next:** [[Problems and Quick Fixes|Problems-and-Quick-Fixes]]
+Next: [[The-Code-Tab]]
 
 [[Home]]

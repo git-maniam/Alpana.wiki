@@ -2,43 +2,31 @@
 
 # Architecture Diagrams
 
-Use these diagrams to show systems, the cloud services they use, and how the parts connect.
+Use these diagrams to show software systems, cloud architectures, and infrastructure topologies.
 
-## C4 (C4Context and related)
+## Architecture (`architecture-beta`) & Cloud Vendor Presets
 
-Shows a system and the people and systems around it, using the C4 model.
+Shows system components, cloud groups (VPCs, VNets, Subnets, Resource Groups) and services using bundled icons across **three cloud presets**:
 
-**Editing:** Interactive. The palette has people, systems, containers, components, databases, queues, boundaries and deployment nodes, each with an external form. Drop an element onto a boundary to put it inside. Connect two elements to add a relationship. Shapes flow in rows in the order of the code, as Mermaid does, so dragging a shape changes the order or the boundary it belongs to and never stores a position. In the Inspector you can edit the label, technology and description, and rename the alias (every relationship that uses it follows). Deleting an element deletes its relationships.
+- **Amazon Web Services (AWS)**
+- **Microsoft Azure**
+- **Google Cloud (GCP)**
 
-## Architecture (`architecture-beta`)
+For **AWS**, **Azure**, and **Google Cloud** diagrams, Alpana also generates, reads, validates, and exports **OpenTofu v1.13** HCL code from your canvas and Inspector fields. See [[OpenTofu-Infrastructure]].
 
-Shows system parts and cloud services, with icons, and how they connect.
+### Add cloud icons quickly
 
-**Editing:** Interactive. Beta syntax.
-
-### Cloud icon packs
-
-Architecture diagrams can use icons from three cloud vendors:
-
-- **AWS** (Amazon Web Services)
-- **Azure** (Microsoft Azure)
-- **Google Cloud**
-
-### Add a cloud icon
-
-1. Open the Architecture diagram and switch to the Code tab (⌘2).
-2. Start typing an icon name. The completion popup suggests names.
-3. Use ↑ and ↓ to choose a name.
-4. Press Enter or Tab to accept it.
+1. Open an Architecture diagram and drag tiles from the **AWS / Azure / GCP** sections in the left **Shapes** palette (or search by service name such as `ec2`, `rds`, `aks`, `cloud-run`).
+2. Or switch to the **Code** tab (`⌘2`), start typing an icon code inside `service id(...)`, and pick from the completion popup (`↑` / `↓`, then `Enter` or `Tab`).
 
 ### Vendor reference cards
 
-The New Diagram gallery (⌘N) has vendor reference architectures as cards. Find them in the Architecture group.
+The **New Diagram** gallery (`⌘N`) includes ready-made vendor starters and three-tier reference architectures under **Architecture**.
 
-> **Tip:** Press Esc to close the popup if it gets in the way.
+## C4 (`C4Context`, `C4Container`, `C4Component`, `C4Dynamic`, `C4Deployment`)
 
-For more on the popup, read [[Completion and Hover|Completion-and-Hover]].
+Shows systems, people, containers, components, and boundaries using the C4 model. Drop elements onto boundaries to nest them, connect elements to add relationships, and edit label, technology, description, and alias in the Inspector.
 
-**Next:** [[Planning Diagrams|Planning-Diagrams]]
+Next: [[OpenTofu-Infrastructure]]
 
 [[Home]]

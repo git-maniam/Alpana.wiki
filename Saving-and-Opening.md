@@ -4,42 +4,38 @@
 
 ## Open a file
 
-1. Press **⌘O**, or choose **File > Open…**
-2. Pick a file that ends in `.mmd`, `.mermaid` or `.md`.
+1. Press **⌘O**, choose **File > Open…**, or click **Open File…** in the New Diagram gallery (`⌘N`).
+2. Or drag and drop `.mmd`, `.alpdiag`, `.mermaid`, or `.md` files directly from Finder onto the Alpana window (or double-click in Finder).
+3. Markdown files containing multiple `mermaid` code fences open a picker so you can choose a block (and export/copy updates back via **File > Copy as Markdown**).
 
-You can also click **Open File…** in the New Diagram gallery (⌘N).
-
-> **Tip:** Choose **File > Open Recent** to reopen one of your last files. The list holds up to 10 files.
+> **Tip:** Choose **File > Open Recent** to reopen any of your last 10 files.
 
 ## Save a file
 
 | Action | Shortcut |
 |---|---|
-| Save | ⌘S |
-| Save As… | ⇧⌘S |
+| Save | `⌘S` |
+| Save As… | `⇧⌘S` |
 
-Save As… saves a `.mmd` file. The default name is `Untitled.mmd`.
+- Mermaid diagrams save as `.mmd` (`Untitled.mmd` default or derived from your diagram title).
+- Free Hand canvases save as `.alpdiag`.
+- If a file was modified or deleted on disk by another tool while open in Alpana, Alpana warns you before overwriting on Save.
+- Non-UTF-8 encodings such as UTF-16/UTF-32 BOM files show clear conversion guidance instead of silently failing.
 
-A dot on a tab means the diagram has changes that are not saved yet.
+## The `%% @alpana` layout block
 
-## The layout block
+Alpana stores canvas positions, manual edge waypoints, colours, foreign shapes, and OpenTofu metadata inside a trailing comment block (`%% @alpana v1 ... %% @end`):
 
-Alpana remembers where each shape sits. It stores those positions in a comment block at the end of the `.mmd` file. The block starts with `%% @alpana v1` and ends with `%% @end`.
+- Mermaid ignores this block completely.
+- Moving, resizing, styling, or editing OpenTofu fields changes only the layout block, leaving your Mermaid code clean.
+- Unedited files re-save byte-identically.
+- You can toggle **Store layout in file** in the **Diagram** Inspector tab; if turned off while OpenTofu edits exist, Alpana warns before discarding unsaved OpenTofu data.
+- Files edited outside Alpana reopen and match shapes safely by Mermaid ID/type.
 
-- Mermaid ignores the block.
-- Moving or resizing a shape changes only this block.
-- Editing the text changes only the lines that the edit affects.
-- If nothing has changed, the file saves exactly as it was.
-- Saving the block is always on. There is no switch for it.
-- The block is folded in the Code tab, so you do not see it there.
-- A file you edit outside Alpana still opens. Shapes are matched by their ids.
+## Security & untrusted files
 
-> **Tip:** You can delete the block. The diagram is then laid out automatically. See [[Troubleshooting and FAQ|Troubleshooting-and-FAQ]] for how to reset the layout.
+Alpana treats every opened and pasted file as untrusted: it never runs `click` callbacks, never opens links automatically, never executes pasted Python or HCL, and enforces strict file-size and nesting limits.
 
-## Files from other people
-
-Alpana treats every file you open as untrusted. It never opens links on its own, and it never runs click actions in the diagram.
-
-**Next:** [[Exporting|Exporting]]
+Next: [[Exporting]]
 
 [[Home]]

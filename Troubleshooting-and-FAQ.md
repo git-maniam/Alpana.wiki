@@ -4,64 +4,40 @@
 
 Quick answers to common questions.
 
+### Why is the status bar amber with `"Not Mermaid: Python only"`?
+
+You placed a **foreign shape** (a shape from another diagram type, such as a Sequence actor inside a Flowchart) that Mermaid syntax cannot express. Every element on the canvas stays editable, Python code & preview remain active, and deleting the foreign shape returns the diagram to `Valid Mermaid`.
+
+### Why don't I see the OpenTofu tab or OpenTofu Inspector fields?
+
+OpenTofu (`CR-010`) is only enabled on the three cloud presets in **Architecture** (`Amazon Web Services`, `Microsoft Azure`, and `Google Cloud`). Standard Flowcharts, Sequence diagrams, generic Architecture diagrams, and Free Hand Canvases do not activate OpenTofu.
+
+### How do I bend an arrow, and how do I straighten it again?
+
+**Double-click** an arrow to show its bend handles and drag waypoints where you want. To straighten it again without changing the rest of the diagram, select the bent arrow and click **Auto-Adjust** (or use **Reset Edge Route**).
+
+### Why is Redraw Canvas disabled?
+
+**Redraw Canvas** is only available for a valid Mermaid diagram when the code has zero syntax errors. It is disabled on Free Hand Canvas (`.alpdiag`) or while Mermaid has parse errors in the Code tab.
+
 ### Why is the canvas read-only?
 
-Your Mermaid code has an error. The canvas shows the last valid diagram and cannot be edited until the code is fixed. Open the Code tab (⌘2) and fix the errors listed in the Problems panel (⇧⌘E). See [[Problems and Quick Fixes|Problems-and-Quick-Fixes]].
+Your Mermaid text has a syntax error. The canvas holds the last valid drawing until you fix the error in the **Code** tab (`⌘2`) or **Problems** panel (`⇧⌘E`).
 
-### Why was my shape drop refused?
+### Why is `tofu fmt` disabled or reporting an error during OpenTofu export?
 
-Some drops are refused. Alpana shows a message that explains why. For example, a diagram can have only one start state per level.
+Alpana runs optional `tofu fmt` only when the `tofu` CLI binary is installed on your Mac (`PATH` / Homebrew folders) and never runs `tofu init` or any network command. If `tofu` is missing or formatting fails, your generated files are preserved intact.
 
-### Why does my diagram type have no palette?
+### How do I reset the `%% @alpana` layout?
 
-Every one of the 33 types has a palette and canvas editing. If the palette is empty, the Mermaid in the Code tab probably has an error, which leaves the canvas read-only. Open the Problems panel (⇧⌘E) and fix the first error. See [[Diagram Types|Diagram-Types]].
+1. Either select nothing and press **`⇧⌘L`** (**Auto-Adjust Diagram**), OR open the `.mmd` file in a text editor and delete the trailing `%% @alpana v1 ... %% @end` block (deleting that block also discards OpenTofu properties/links stored in it).
 
-### Why can't I make the window smaller?
+### Why did `Add a shape` or `Auto-Adjust` refuse a change?
 
-The window has a minimum size of 980 by 620.
-
-### Where are the shape positions stored?
-
-At the end of the `.mmd` file, in a comment block that starts with `%% @alpana v1` and ends with `%% @end`. Mermaid ignores it. See [[Saving and Opening|Saving-and-Opening]].
-
-### How do I reset the layout?
-
-Delete the layout block and the diagram is laid out automatically again.
-
-1. Open the file in a plain text editor. The Code tab hides the block.
-2. Delete the lines from `%% @alpana v1` to `%% @end`.
-3. Save the file and open it in Alpana.
-
-> **Tip:** If you want to keep the current positions, copy the file first.
-
-You can also press **⇧⌘L** (View > Auto-arrange Diagram) to lay out the diagram again.
-
-### What does Beta mean?
-
-A Beta type uses Mermaid syntax that is still in beta. Its gallery card shows a β badge. The syntax may change in later versions.
+Some Mermaid types enforce strict rules (e.g. only one start state, no cycles in Dependencies or Hierarchy `Branch` re-parenting). Alpana shows an inline message explaining why instead of breaking your file.
 
 ### Does Alpana work offline?
 
-Yes. Alpana works offline. It does not send telemetry.
-
-### Why don't links open when I open a file?
-
-Alpana treats files you open as untrusted. It never opens links on its own, and it never runs click actions.
-
-### Why does a line break in a label turn into a space?
-
-Journey, Timeline, Kanban and ZenUML use single-line syntax, so a line break becomes a space. Sequence, Use Case and Block store line breaks as `<br/>`.
-
-### Why is there no Edit menu?
-
-That is on purpose. Undo (⌘Z), Redo (⇧⌘Z) and Duplicate (⌘D) work from the keyboard. See [[Menus|Menus]].
-
-### Which arrow styles can I use in Agentflow?
-
-Agentflow edge styles are limited to the three operators Mermaid supports: solid arrow, dotted line and cross.
-
-### Why did Alpana rewrite a whole diagram body?
-
-This is rare. Invisible edges, or a minimum length above 1 on a labelled edge, can make Alpana rewrite the whole diagram text instead of only the changed lines.
+Yes. Alpana works completely offline (including its bundled Mermaid preview, Python + Graphviz runtime, and offline OpenTofu catalogues) and sends zero telemetry.
 
 [[Home]]

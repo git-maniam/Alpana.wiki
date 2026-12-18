@@ -2,40 +2,32 @@
 
 # Problems and Quick Fixes
 
-When your Mermaid has a mistake, Alpana marks it. You can find the error, jump to it and fix it.
+Alpana inspects your diagram continuously and highlights syntax errors, Mermaid rule violations, and OpenTofu diagnostics in the **Problems** dock.
 
-## Find the errors
+## How issues appear
 
-- A **red squiggle** appears under the bad text.
-- A **red icon** appears in the gutter, the strip with the line numbers.
-- The status bar shows **N errors**.
+- **Status bar validity chip:** Shows `Valid Mermaid` (green check) or severity counts (`N errors`, `N warnings`), or `Not Mermaid: Python only` / `OpenTofu: strict` / `N items not in OpenTofu`. Click the chip or press `⇧⌘E` to open Problems.
+- **Inline code markers:** Red squiggles and gutter severity icons mark affected lines in the editor.
+- **Canvas markers (OpenTofu Strict):** Unmapped icons, unattached connectors, or incomplete required arguments are flagged directly on canvas elements and in Problems (`tofu.*` codes).
 
-## Open the Problems panel
+## Open the Problems panel & apply quick fixes
 
-1. Press **⇧⌘E**, or choose **View > Show Problems**.
-2. Read the list. Each row shows the line and column, the message and a code.
-3. Click a row to jump to that line.
+1. Press **`⇧⌘E`** (or **View > Show Problems**) to open the Problems dock.
+2. Click any row to jump directly to its line or canvas element.
+3. Press **`⌘.`** at a highlighted caret location (or click a **Fix** link inside a Problems row) to apply an unambiguous quick fix:
+   - Replace deprecated cloud icon aliases (`icon-alias` / `unknown-icon`).
+   - Convert an OpenTofu plain-text secret literal into an `ephemeral` + `sensitive` variable (`"Use a secret variable"`).
 
-## Use a quick fix
+## Common diagnostics
 
-1. Put the caret in the text at the error.
-2. Press **⌘.**
-3. Pick the fix you want.
+| Diagnostic | Meaning & Action |
+| --- | --- |
+| Unattached connector (`CR-002`) | Snap both ends onto shapes or delete the dangling connector to restore `Valid Mermaid` |
+| `tofu.missing_argument` | Resource is missing a required provider field (`# TODO` emitted in HCL until filled in Inspector) |
+| `tofu.secret_literal` | Secret is stored as plain text; click `"Use a secret variable"` to fix |
+| `tofu.unmapped` / `tofu.unmapped_edge` | Icon or connector has no OpenTofu mapping/relation (omitted from HCL, marked in Strict mode) |
+| `tofu.unsafe_kept` | Kept HCL block (e.g. `provisioner` or kept secret) preserved verbatim without execution |
 
-## When the canvas is read-only
-
-While the code has errors, the canvas shows the last valid diagram and you cannot edit it. Fix the errors, and the canvas works again.
-
-| If you see | Do this |
-|---|---|
-| N errors in the status bar | Open the Problems panel and fix each error |
-| A red squiggle | Put the caret on it and press ⌘. |
-| The canvas will not change | Fix the code first, then go back to the canvas |
-
-> **Tip:** Press ⇧⌘E any time to see every error in one list.
-
-For more help, read [[Troubleshooting and FAQ|Troubleshooting-and-FAQ]].
-
-**Next:** [[Completion and Hover|Completion-and-Hover]]
+Next: [[Completion-and-Hover]]
 
 [[Home]]

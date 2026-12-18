@@ -2,50 +2,41 @@
 
 # Moving, Resizing and Snapping
 
-You can move and resize shapes by hand. Snapping helps you line them up neatly.
+You can move and resize shapes manually, use smart alignment guides, or let Alpana lay out your selection or whole diagram.
 
 ## Move a shape
 
-1. Drag a shape to a new spot.
-2. Alignment guides appear while you drag. They help you line the shape up with others.
-
-You can also move a selected shape with the arrow keys.
-
-| Keys | Distance |
-| --- | --- |
-| Arrow keys | 1 pt |
-| Shift + arrow keys | 10 pt |
+- With the **Select** (`V`) or **Hand** (`H`) tool, drag a shape to move it. Smart alignment guides snap centres and edges cleanly to neighbouring shapes.
+- Press **Arrow keys** to nudge selected shapes `1 pt` (`Shift + Arrow` nudges `10 pt`).
+- Dragging a bent connector's endpoint re-anchors attached paths onto shape outlines automatically.
 
 ## Resize a shape
 
-1. Select the shape.
-2. Drag one of the square handles.
-3. Hold Shift to keep the shape's proportions.
-
-A shape grows to fit its label. A shape you made larger stays that size.
+1. Select one or more shapes (`⌘A` or `Shift+click`).
+2. Drag any corner or side handle (hold `Shift` to preserve aspect ratio).
 
 ## Snap to grid
 
-When snap to grid is on, shapes snap to the grid as you move them.
+- Toggle **Snap to grid** in the status bar or press `⇧⌘'`.
+- Hold `⌘` while dragging to invert snapping temporarily for that drag.
 
-- Turn it on or off with the **Snap to grid** switch in the status bar.
-- You can also press ⇧⌘' to turn it on or off.
-- While you drag, hold ⌘ to invert the current setting for that move.
+## Auto-Adjust (`⇧⌘L`)
 
-> **Tip:** For small, exact steps, select a shape and use the arrow keys.
+The top bar **Auto-Adjust** button adapts to your current selection:
 
-## Moving does not change your code
+| Selection | What Auto-Adjust does |
+| --- | --- |
+| **One or more connectors** | Straightens and re-routes only the selected edges |
+| **One or more shapes** | Arranges only the selected shapes without disturbing the rest |
+| **Nothing selected** | Lays out the entire diagram and re-routes all edges |
 
-When you move or resize a shape, only the layout data changes. Your Mermaid text stays the same. Layout data is a block of comments at the end of the file. See [[Saving-and-Opening]].
+## Redraw Canvas
 
-## Let Alpana arrange the diagram
+Click **Redraw Canvas** beside **Auto-Adjust** in the top bar when you want to rebuild the entire canvas cleanly from the current Mermaid text (full re-parse and fresh layout, with a confirmation prompt). Foreign shapes and links remain intact.
 
-If you want Alpana to place every shape for you, use **Auto-arrange**.
+## Store layout in file
 
-- Click the **Auto-arrange** button in the top bar.
-- Or press ⇧⌘L.
-
-> **Tip:** Some diagram types, such as Sequence and Gantt, place shapes in fixed slots. Those shapes snap to their slots, so you cannot drop them anywhere.
+Moving and resizing update only the `%% @alpana` layout block when **Store layout in file** is enabled in **Diagram** Inspector settings.
 
 Next: [[Selecting-Duplicating-and-Deleting]]
 

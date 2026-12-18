@@ -23,9 +23,11 @@
 
 **Diagram Types**
 - [[Diagram-Types]]
+- [[Free-Hand-Canvas]]
 - [[Flow-and-Process-Diagrams]]
 - [[Software-Design-Diagrams]]
 - [[Architecture-Diagrams]]
+- [[OpenTofu-Infrastructure]]
 - [[Planning-Diagrams]]
 - [[Data-and-Chart-Diagrams]]
 - [[Thinking-and-Strategy-Diagrams]]
